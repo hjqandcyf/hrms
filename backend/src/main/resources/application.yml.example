@@ -1,0 +1,45 @@
+# ================================================
+# 配置模板文件
+# 使用方法：把本文件复制为同目录下的 application.yml，
+#          然后把下面 password 改成你本机 MySQL 的 root 密码即可。
+#          （application.yml 已被 .gitignore 排除，不会上传到仓库）
+# ================================================
+server:
+  port: 8080
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/hrms?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    # ↓↓↓ 改成你自己的 MySQL 密码 ↓↓↓
+    password: 你的MySQL密码
+  sql:
+    init:
+      # 每次启动自动执行建表语句（IF NOT EXISTS，重复执行安全）
+      mode: always
+      continue-on-error: true
+      schema-locations: classpath:schema.sql
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    serialization:
+      write-dates-as-timestamps: false
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    # 开发期打印 SQL，答辩演示时可改为 org.apache.ibatis.logging.nologging.NoLoggingImpl
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+
+app:
+  jwt:
+    # ↓↓↓ 改成你自己的随机字符串（长度建议 32 位以上）↓↓↓
+    secret: 请替换为你自己的JWT签名密钥
+    expire-hours: 24
+  # 前端构建产物目录（用于前后端一体化部署，运行 npm run build 后生效）
+  frontend-dist: ../frontend/dist
